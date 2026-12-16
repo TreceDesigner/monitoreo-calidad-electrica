@@ -19,9 +19,9 @@ static const char *TAG = "TESIS_MAIN";
 // --- FACTORES DE CALIBRACIÓN INDEPENDIENTES ---
 // Ajusta cada uno de estos valores comparando la lectura de la web 
 // con lo que marca tu multímetro real en esa fase.
-#define FACTOR_CAL_L1  0.98284734134  // Calibración Fase 1
-#define FACTOR_CAL_L2  0.66025440216  // Calibración Fase 2 (Ajustar en laboratorio)
-#define FACTOR_CAL_L3  1.14551947574  // Calibración Fase 3 (Ajustar en laboratorio)
+#define FACTOR_CAL_L1  0.96320955333  // Calibración Fase 1
+#define FACTOR_CAL_L2  0.64893575527  // Calibración Fase 2 (Ajustar en laboratorio)
+#define FACTOR_CAL_L3  1.11175971727  // Calibración Fase 3 (Ajustar en laboratorio)
 
 #define TOTAL_MUESTRAS_FFT  4096
 

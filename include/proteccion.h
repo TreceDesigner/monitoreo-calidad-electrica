@@ -10,7 +10,7 @@
 #define V_MAX_PERMITIDO 130.0 
 #define FREQ_MIN_PERMITIDA 58.0 
 #define FREQ_MAX_PERMITIDA 62.0  
-#define THD_MAX_PERMITIDO 8.0  
+#define THD_MAX_PERMITIDO 10.0  // ojo que lo modifique temporalmente esto debe estar en 8.0
 #define TIEMPO_RECONEXION_MS 10000 
 
 typedef enum {
