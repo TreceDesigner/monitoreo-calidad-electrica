@@ -19,13 +19,15 @@ void proteccion_set_modalidad(modalidad_t m) {
              (m == MODALIDAD_BI) ? "BIFÁSICA" : "TRIFÁSICA");
 }
 
-static void enviar_pulso_rele(gpio_num_t pin) {
+static int64_t enviar_pulso_rele(gpio_num_t pin) {
     if (pin == PIN_RELE_SET) gpio_set_level(PIN_RELE_RESET, 0);
     if (pin == PIN_RELE_RESET) gpio_set_level(PIN_RELE_SET, 0);
 
     gpio_set_level(pin, 1);
-    vTaskDelay(pdMS_TO_TICKS(50)); 
+    int64_t t_senial = esp_timer_get_time();
+    vTaskDelay(pdMS_TO_TICKS(50));
     gpio_set_level(pin, 0);
+    return t_senial;
 }
 
 void proteccion_init(void) {
@@ -72,9 +74,13 @@ estado_red_t proteccion_evaluar(float v1, float f1, float thd1, float v2, float 
         
         case ESTADO_NORMAL:
             if (hay_falla) {
-                ESP_LOGE(TAG, "¡FALLA DETECTADA en una o más fases! Desconectando...");
-                enviar_pulso_rele(PIN_RELE_RESET);
+                int64_t t_deteccion = esp_timer_get_time();
+                int64_t t_disparo = enviar_pulso_rele(PIN_RELE_RESET);
                 estado_actual = ESTADO_FALLA;
+
+                int64_t latencia_us = t_disparo - t_deteccion;
+                ESP_LOGE(TAG, "¡FALLA DETECTADA! Señal enviada en %lld us (%.3f ms)",
+                         latencia_us, latencia_us / 1000.0f);
             }
             break;
 
